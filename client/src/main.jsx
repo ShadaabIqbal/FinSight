@@ -6,6 +6,7 @@ import "./styles/layout.css";
 import "./styles/dashboard.css";
 import "./styles/transactions.css";
 import "./styles/budgets.css";
+import "./styles/assistant.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

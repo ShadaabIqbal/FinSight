@@ -4,6 +4,7 @@ import DashboardPage from "../pages/DashboardPage.jsx";
 import TransactionsPage from "../pages/TransactionsPage.jsx";
 import BudgetsPage from "../pages/BudgetsPage.jsx";
 import NotFoundPage from "../pages/NotFoundPage.jsx";
+import AssistantPage from "../pages/AssistantPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
       {
         path: "budgets",
         element: <BudgetsPage />,
+      },
+      {
+        path: "assistant",
+        element: <AssistantPage />,
       },
       {
         path: "*",

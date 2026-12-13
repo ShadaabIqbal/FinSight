@@ -17,6 +17,8 @@ import {
 } from "../utils/dashboardData.js";
 
 import { getCurrentMonthValue } from "../utils/budgetForm.js";
+import DashboardInsightsSection from "../components/dashboard/DashboardInsightsSection.jsx";
+import { generateMonthlyInsights } from "../utils/dashboardInsights.js";
 
 const EMPTY_TOTALS = {
   totalIncomePaise: 0,
@@ -155,6 +157,16 @@ function DashboardPage() {
     [transactions]
   );
 
+  const monthlyInsights = useMemo(
+    () =>
+      generateMonthlyInsights(
+        transactions,
+        budgets,
+        selectedBudgetMonth
+      ),
+    [transactions, budgets, selectedBudgetMonth]
+  );
+
   if (isLoading) {
     return (
       <section className="dashboard-state" role="status" aria-live="polite">
@@ -213,6 +225,10 @@ function DashboardPage() {
         errorMessage={budgetErrorMessage}
         onRetry={handleBudgetRetry}
       />
+
+      {!isBudgetLoading && !budgetErrorMessage && (
+        <DashboardInsightsSection insights={monthlyInsights} />
+      )}
 
       {!hasTransactions ? (
         <section className="dashboard-empty-database" aria-live="polite">

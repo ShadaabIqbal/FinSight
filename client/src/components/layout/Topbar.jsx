@@ -4,6 +4,7 @@ const pageTitles = {
   "/": "Dashboard",
   "/transactions": "Transactions",
   "/budgets": "Budgets",
+  "/assistant": "AI Assistant",
 };
 
 function Topbar() {

@@ -546,3 +546,164 @@
   border-color: #efc3c3;
   background: #fff7f7;
 }
+
+
+/* Dashboard Financial Insights */
+
+.dashboard-insights-section {
+  display: grid;
+  gap: 20px;
+}
+
+.dashboard-insights-heading h2 {
+  margin: 4px 0;
+  color: #10233f;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+.dashboard-insights-heading > div > p:last-child {
+  margin: 5px 0 0;
+  color: #71809a;
+  font-size: 0.9rem;
+}
+
+.dashboard-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-insight-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #d8e0ec;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(16, 35, 63, 0.045);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-insight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(16, 35, 63, 0.08);
+}
+
+.dashboard-insight-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 15px;
+  place-items: center;
+  border-radius: 12px;
+  color: #17694f;
+  background: #ddf5e9;
+}
+
+.dashboard-insight-label {
+  margin: 0 0 7px;
+  color: #71809a;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.dashboard-insight-card h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #10233f;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.dashboard-insight-description {
+  margin: 9px 0 0;
+  color: #71809a;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.dashboard-safe-spend-card {
+  background: #f8fcfa;
+  border-color: #cce8da;
+}
+
+.dashboard-insight-budget-card {
+  display: grid;
+  gap: 20px;
+}
+
+.dashboard-insight-budget-list {
+  display: grid;
+  gap: 22px;
+}
+
+.dashboard-insight-budget-item {
+  display: grid;
+  gap: 9px;
+}
+
+.dashboard-insight-budget-heading,
+.dashboard-insight-budget-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-insight-budget-heading strong {
+  color: #10233f;
+  text-transform: capitalize;
+}
+
+.dashboard-insight-budget-heading span {
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.dashboard-insight-budget-meta {
+  color: #71809a;
+  font-size: 0.84rem;
+}
+
+.dashboard-insight-budget-meta strong {
+  color: #10233f;
+  white-space: nowrap;
+}
+
+.dashboard-insight-budget-remaining {
+  margin: -3px 0 0;
+  color: #71809a;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-insight-card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-insight-card {
+    transition: none;
+  }
+
+  .dashboard-insight-card:hover {
+    transform: none;
+  }
+}

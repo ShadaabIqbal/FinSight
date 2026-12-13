@@ -1,10 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, PiggyBank, ReceiptText, Wallet } from "lucide-react";
+import { LayoutDashboard, PiggyBank, ReceiptText, Wallet, Bot } from "lucide-react";
 
 const navigationItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/transactions", label: "Transactions", icon: ReceiptText },
   { to: "/budgets", label: "Budgets", icon: PiggyBank },
+  { to: "/assistant", label: "AI Assistant", icon: Bot },
 ];
 
 function Sidebar() {
