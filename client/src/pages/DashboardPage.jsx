@@ -1,14 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, LoaderCircle, RefreshCw } from "lucide-react";
+
 import DashboardCharts from "../components/dashboard/DashboardCharts.jsx";
 import DashboardSummaryCards from "../components/dashboard/DashboardSummaryCards.jsx";
+import DashboardBudgetSection from "../components/dashboard/DashboardBudgetSection.jsx";
 import RecentTransactions from "../components/dashboard/RecentTransactions.jsx";
+
 import { fetchAllTransactions } from "../services/transactionService.js";
+import { fetchBudgets } from "../services/budgetService.js";
+
 import {
   calculateDashboardTotals,
   getFiveMostRecentTransactions,
   getSpendingByCategory,
 } from "../utils/dashboardData.js";
+
+import { getCurrentMonthValue } from "../utils/budgetForm.js";
 
 const EMPTY_TOTALS = {
   totalIncomePaise: 0,
@@ -21,6 +29,17 @@ function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
+  // Independent budget state
+  const [budgets, setBudgets] = useState([]);
+  const [selectedBudgetMonth, setSelectedBudgetMonth] = useState(
+    () => getCurrentMonthValue()
+  );
+  const [isBudgetLoading, setIsBudgetLoading] = useState(true);
+  const [budgetErrorMessage, setBudgetErrorMessage] = useState("");
+  const [budgetRetryCount, setBudgetRetryCount] = useState(0);
+
+  const budgetRequestIdRef = useRef(0);
+
   const loadTransactions = useCallback(async () => {
     setIsLoading(true);
     setErrorMessage("");
@@ -32,13 +51,14 @@ function DashboardPage() {
       console.error("Failed to load dashboard transactions:", error);
       setTransactions([]);
       setErrorMessage(
-        "We could not load your transactions. Please check that the backend is running and try again.",
+        "We could not load your transactions. Please check that the backend is running and try again."
       );
     } finally {
       setIsLoading(false);
     }
   }, []);
 
+  // Existing transaction loading behaviour
   useEffect(() => {
     let isMounted = true;
 
@@ -54,7 +74,7 @@ function DashboardPage() {
           console.error("Failed to load dashboard transactions:", error);
           setTransactions([]);
           setErrorMessage(
-            "We could not load your transactions. Please check that the backend is running and try again.",
+            "We could not load your transactions. Please check that the backend is running and try again."
           );
         }
       } finally {
@@ -71,17 +91,68 @@ function DashboardPage() {
     };
   }, []);
 
+  // Independent budget fetching with stale-response protection
+  useEffect(() => {
+    const requestId = ++budgetRequestIdRef.current;
+
+    async function loadDashboardBudgets() {
+      setIsBudgetLoading(true);
+      setBudgetErrorMessage("");
+
+      try {
+        const response = await fetchBudgets(selectedBudgetMonth);
+
+        if (requestId === budgetRequestIdRef.current) {
+          setBudgets(response.data);
+        }
+      } catch (error) {
+        console.error("Failed to load dashboard budgets:", error);
+
+        if (requestId === budgetRequestIdRef.current) {
+          setBudgets([]);
+          setBudgetErrorMessage(
+            "We could not load your budgets. Please check your connection and try again."
+          );
+        }
+      } finally {
+        if (requestId === budgetRequestIdRef.current) {
+          setIsBudgetLoading(false);
+        }
+      }
+    }
+
+    loadDashboardBudgets();
+
+    return () => {
+      if (requestId === budgetRequestIdRef.current) {
+        budgetRequestIdRef.current += 1;
+      }
+    };
+  }, [selectedBudgetMonth, budgetRetryCount]);
+
+  const handleBudgetMonthChange = useCallback((month) => {
+    if (month) {
+      setSelectedBudgetMonth(month);
+    }
+  }, []);
+
+  const handleBudgetRetry = useCallback(() => {
+    setBudgetRetryCount((count) => count + 1);
+  }, []);
+
   const totals = useMemo(
     () => calculateDashboardTotals(transactions),
-    [transactions],
+    [transactions]
   );
+
   const spendingByCategory = useMemo(
     () => getSpendingByCategory(transactions),
-    [transactions],
+    [transactions]
   );
+
   const recentTransactions = useMemo(
     () => getFiveMostRecentTransactions(transactions),
-    [transactions],
+    [transactions]
   );
 
   if (isLoading) {
@@ -112,7 +183,9 @@ function DashboardPage() {
     );
   }
 
-  const dashboardTotals = transactions.length === 0 ? EMPTY_TOTALS : totals;
+  const dashboardTotals =
+    transactions.length === 0 ? EMPTY_TOTALS : totals;
+
   const hasTransactions = transactions.length > 0;
 
   return (
@@ -122,6 +195,7 @@ function DashboardPage() {
           <p className="section-eyebrow">Financial overview</p>
           <h2>Your money at a glance</h2>
         </div>
+
         <p className="dashboard-count">
           {hasTransactions
             ? `${transactions.length} transactions loaded`
@@ -130,6 +204,15 @@ function DashboardPage() {
       </div>
 
       <DashboardSummaryCards totals={dashboardTotals} />
+
+      <DashboardBudgetSection
+        budgets={budgets}
+        month={selectedBudgetMonth}
+        onMonthChange={handleBudgetMonthChange}
+        isLoading={isBudgetLoading}
+        errorMessage={budgetErrorMessage}
+        onRetry={handleBudgetRetry}
+      />
 
       {!hasTransactions ? (
         <section className="dashboard-empty-database" aria-live="polite">
@@ -146,6 +229,7 @@ function DashboardPage() {
             totals={dashboardTotals}
             spendingByCategory={spendingByCategory}
           />
+
           <RecentTransactions transactions={recentTransactions} />
         </>
       )}
