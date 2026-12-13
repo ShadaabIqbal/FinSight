@@ -1,547 +1,363 @@
 # FinSight
 
-FinSight is a personal finance management application built with the MERN stack. Its purpose is to help users track income, expenses, transaction categories, and financial activity.
+**FinSight** is a personal finance management application built with the MERN stack. It helps users track income and expenses, manage monthly budgets, monitor spending by category, and understand their financial activity through an interactive dashboard.
 
-The project currently includes a React/Vite frontend scaffold and a working Node.js/Express transaction API backed by MongoDB through Mongoose. The API supports creating, retrieving, partially updating, deleting, filtering, searching, and paginating financial transactions.
+## Features
 
-> **Current scope:** Authentication, JWT, user accounts, user-owned transaction isolation, and a completed transaction-management frontend are not implemented yet. Do not assume those features exist.
+### 1. Dashboard
 
-## Implemented features
+- Overview of total income, expenses, and balance.
+- Income versus expenses visualization.
+- Spending breakdown by category.
+- Recent transaction activity.
+- Monthly budget overview.
+- Total allocated budget, actual spending, and remaining budget.
+- Overall budget utilization percentage.
+- Category-wise budget progress indicators.
+- Budget status indicators for categories approaching or exceeding their limits.
+- Month selection to view budget information for different months.
+- Independent budget loading and error handling so budget API failures do not prevent the existing transaction dashboard from displaying.
 
-### Transaction API
+### 2. Transaction Management
 
 - Create income and expense transactions.
-- Amounts are stored as `amountPaise`, a positive safe integer number of paise.
-- Reject zero, negative, fractional, and unsafe-integer amounts.
-- Categories are trimmed and stored in lowercase.
-- Request bodies are allow-listed to `title`, `type`, `amountPaise`, `category`, `date`, and `notes`.
-- Unexpected fields such as `_id`, `createdAt`, `updatedAt`, `__v`, and arbitrary properties are ignored by create/update handlers.
-- Retrieve transactions sorted by date in descending order.
-- Pagination with `page` and `limit`.
-- Filtering by `type`, `category`, and date range.
-- Case-insensitive literal-text search across title, notes, and category.
-- Partial updates through `PATCH /api/transactions/:id`.
-- Delete transactions by ID.
-- ObjectId validation before update and delete.
-- Safe HTTP error responses without internal database details exposed to clients.
+- View transaction history.
+- Edit existing transactions.
+- Delete transactions.
+- Search transactions.
+- Filter by transaction type and category.
+- Filter using date ranges.
+- Paginated transaction listing.
+- Loading, error, and empty states.
 
-### Database
+### 3. Budget Management
 
-- MongoDB indexes:
-  - `idx_date`: `{ date: -1 }`
-  - `idx_type_date_compound`: `{ type: 1, date: -1 }`
+- Create monthly budgets by category.
+- Edit existing budgets.
+- Delete budgets.
+- View budgets for a selected month.
+- Track actual spending against allocated amounts.
+- Calculate remaining budget.
+- Identify overspending.
+- Display category-wise progress percentages.
+- Prevent duplicate budgets for the same category and month.
 
-### Frontend
+### 4. Backend API
 
-- React frontend created with Vite.
-- The current `client/src/App.jsx` is still the default Vite/React starter interface.
-- The API is available for a future transaction-management UI, but a completed FinSight frontend screen is not currently implemented.
+- RESTful APIs built with Express.
+- Input validation and safe error handling.
+- MongoDB database integration through Mongoose.
+- Transaction and budget CRUD operations.
+- Server-side budget spending calculations using transaction data.
 
-## Technology stack
+## Technology Stack
 
 ### Frontend
 
 - React 19
-- Vite 8
-- JavaScript/JSX
-- Dependencies declared in `client/package.json` include Axios, Chart.js, `lucide-react`, React Router, and related packages.
+- Vite
+- JavaScript and JSX
+- React Router
+- Axios
+- Chart.js
+- Lucide React
+- CSS
 
 ### Backend
 
 - Node.js
 - Express 5
-- Mongoose 9
+- Mongoose
 - dotenv
 - CORS
 
 ### Database
 
-- MongoDB Atlas, accessed through Mongoose
+- MongoDB Atlas
 
-## Project structure
+### Testing and Development
+
+- Vitest
+- ESLint
+- Git and GitHub
+
+## Project Structure
+
 
 ```text
 FinSight/
-├── README.md
 ├── client/
-│   ├── index.html
+│   ├── src/
+│   │   ├── api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── budgets/
+│   │   │   └── dashboard/
+│   │   ├── config/
+│   │   ├── pages/
+│   │   ├── router/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   └── utils/
+│   │       ├── budgetForm.js
+│   │       ├── dashboardBudgets.js
+│   │       ├── dashboardBudgets.test.js
+│   │       ├── dashboardData.js
+│   │       └── transactionForm.js
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   │   ├── Budget.js
+│   │   └── Transaction.js
+│   ├── routes/
+│   │   ├── budgetRoutes.js
+│   │   └── transactionRoutes.js
+│   ├── services/
+│   ├── utils/
+│   ├── .env.example
 │   ├── package.json
-│   ├── vite.config.js
-│   └── src/
-│       ├── App.css
-│       ├── App.jsx
-│       ├── index.css
-│       └── main.jsx
-└── server/
-    ├── .env.example
-    ├── package.json
-    ├── server.js
-    ├── config/
-    │   └── db.js
-    ├── controllers/
-    │   └── transactionController.js
-    ├── models/
-    │   └── Transaction.js
-    └── routes/
-        └── transactionRoutes.js
+│   └── server.js
+│
+└── README.md
 ```
-
-The `client/dist/` folder produced by Vite builds is ignored by Git.
 
 ## Prerequisites
 
-Install:
+Install the following before running the project:
 
 - Node.js and npm
-- A MongoDB Atlas cluster, or another MongoDB connection URI you control
+- MongoDB Atlas account or another MongoDB instance
+- Git
 
 ## Installation
 
-Clone or open the project, then install dependencies separately for the backend and frontend.
+Clone the repository:
 
-### Backend
+```bash
+git clone https://github.com/ShadaabIqbal/FinSight.git
+cd FinSight
+```
+
+Install backend dependencies:
 
 ```bash
 cd server
 npm install
 ```
 
-### Frontend
+Install frontend dependencies:
 
 ```bash
-cd client
+cd ../client
 npm install
 ```
 
-## Environment variables
+## Environment Variables
 
-The backend reads variables from `server/.env`. Create that file from the example structure without copying any real credentials into documentation or source control:
+Create a `.env` file inside the `server` directory.
+
+Copy the example file:
+
+**Windows:**
 
 ```bash
 cd server
 copy .env.example .env
 ```
 
-On macOS/Linux:
+**macOS/Linux:**
 
 ```bash
 cd server
 cp .env.example .env
 ```
 
-Then edit `server/.env` and replace the values with your own local configuration:
+Configure the following variables:
 
 ```dotenv
 PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/<database>?retryWrites=true&w=majority
+MONGODB_URI=your_mongodb_connection_string
 ```
-
-Variables:
 
 | Variable | Required | Description |
-| --- | --- | --- |
-| `PORT` | No | Backend port. Defaults to `5000` in `server/server.js`. |
-| `MONGODB_URI` | Yes | MongoDB connection string read by `server/config/db.js`. |
+|---|---|---|
+| `PORT` | No | Backend server port. Defaults to `5000`. |
+| `MONGODB_URI` | Yes | MongoDB connection string. |
 
-> Never commit `server/.env` or publish a real MongoDB username, password, or complete connection string.
+Never commit real credentials or your `.env` file to GitHub.
 
-## Running locally
+## Running the Application
 
-### Backend
+The frontend and backend run in separate terminals.
 
-From `server/`:
-
-```bash
-npm start
-```
-
-Or use the development command declared in `server/package.json`:
+### Start the Backend
 
 ```bash
+cd server
 npm run dev
 ```
 
-`npm start` runs `node server.js`. `npm run dev` runs `nodemon server.js`.
-
-The API base URL is:
+The backend normally runs at:
 
 ```text
 http://localhost:5000
 ```
 
-Transaction endpoints are mounted at:
-
-```text
-http://localhost:5000/api/transactions
-```
-
-### Frontend
-
-From `client/`:
+### Start the Frontend
 
 ```bash
+cd client
 npm run dev
 ```
 
-The command runs Vite. Open the local URL printed by Vite, normally `http://localhost:5173`.
+Open the Vite development URL, normally:
 
-Other frontend scripts declared in `client/package.json`:
+```text
+http://localhost:5173
+```
+
+## API Documentation
+
+All API endpoints use the following base URL:
+
+```text
+http://localhost:5000/api
+```
+
+### Transaction APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/transactions` | Create a transaction |
+| GET | `/transactions` | Retrieve transactions |
+| PATCH | `/transactions/:id` | Update a transaction |
+| DELETE | `/transactions/:id` | Delete a transaction |
+
+The transaction listing API supports pagination, filtering, date ranges, and search.
+
+Example:
+
+```http
+GET /api/transactions?page=1&limit=10&type=expense&category=food
+```
+
+### Budget APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/budgets` | Create a budget |
+| GET | `/budgets?month=YYYY-MM` | Retrieve budgets for a month |
+| GET | `/budgets/:id` | Retrieve a budget by ID |
+| PATCH | `/budgets/:id` | Update a budget |
+| DELETE | `/budgets/:id` | Delete a budget |
+
+Example:
+
+```http
+GET /api/budgets?month=2026-12
+```
+
+Budget responses include calculated spending information:
+
+- `spentPaise`
+- `remainingPaise`
+- `isOverspent`
+- `progressPercent`
+
+These values are calculated using the relevant expense transactions for the budget category and month.
+
+## Financial Data Handling
+
+FinSight stores monetary amounts as integer paise rather than floating-point rupees.
+
+For example:
+
+| Rupees | Stored value |
+|---|---:|
+| ₹100 | 10000 |
+| ₹1,500 | 150000 |
+| ₹10,000 | 1000000 |
+
+This approach avoids common floating-point precision issues when performing financial calculations.
+
+Budget spending and remaining amounts are derived from transaction data rather than stored as independently editable totals.
+
+## Budget Status
+
+The dashboard uses budget utilization percentages to communicate spending progress.
+
+| Utilization | Status |
+|---|---|
+| Below 75% | On track |
+| 75% to below 90% | Warning |
+| 90% to 100% | Critical |
+| Above 100% | Overspent |
+
+## Testing
+
+### Frontend
+
+Run the automated utility tests:
 
 ```bash
-npm run build
-npm run preview
+cd client
+npm run test
+```
+
+Run ESLint:
+
+```bash
 npm run lint
 ```
 
-## API documentation
-
-### Transaction fields
-
-| Field | Type | Required for create | Validation |
-| --- | --- | --- | --- |
-| `title` | string | Yes | Trimmed; maximum 100 characters. |
-| `type` | string | Yes | Must be `income` or `expense`. |
-| `amountPaise` | integer | Yes | Positive safe integer only. |
-| `category` | string | Yes | Trimmed and stored in lowercase. |
-| `date` | ISO date/date-time string or compatible date value | No | Defaults to `Date.now` in the Mongoose schema. |
-| `notes` | string | No | Trimmed; maximum 500 characters. |
-
-MongoDB-managed fields returned by the API include `_id`, `createdAt`, and `updatedAt`. Clients cannot set those fields through create/update request bodies because the controller allow-lists request fields.
-
-### POST /api/transactions
-
-Creates a transaction.
-
-Example request:
-
-```http
-POST /api/transactions
-Content-Type: application/json
-
-{
-  "title": "Salary",
-  "type": "income",
-  "amountPaise": 500000,
-  "category": "Salary",
-  "date": "2024-01-01T00:00:00.000Z",
-  "notes": "January salary"
-}
-```
-
-Example success response (`201 Created`):
-
-```json
-{
-  "success": true,
-  "message": "Transaction created successfully",
-  "data": {
-    "_id": "665f00000000000000000001",
-    "title": "Salary",
-    "type": "income",
-    "amountPaise": 500000,
-    "category": "salary",
-    "date": "2024-01-01T00:00:00.000Z",
-    "notes": "January salary",
-    "createdAt": "2024-01-01T00:05:00.000Z",
-    "updatedAt": "2024-01-01T00:05:00.000Z",
-    "__v": 0
-  }
-}
-```
-
-### GET /api/transactions
-
-Returns transactions sorted by `date` descending, with pagination and optional filtering/searching.
-
-Example request:
-
-```http
-GET /api/transactions?page=1&limit=10&type=expense&category=food&startDate=2024-01-01&endDate=2024-01-31&search=groceries
-```
-
-Example success response (`200 OK`):
-
-```json
-{
-  "success": true,
-  "count": 1,
-  "page": 1,
-  "limit": 10,
-  "totalPages": 1,
-  "data": [
-    {
-      "_id": "665f00000000000000000002",
-      "title": "Groceries",
-      "type": "expense",
-      "amountPaise": 1234,
-      "category": "food",
-      "date": "2024-01-15T12:00:00.000Z",
-      "notes": "Weekly groceries",
-      "createdAt": "2024-01-15T12:05:00.000Z",
-      "updatedAt": "2024-01-15T12:05:00.000Z",
-      "__v": 0
-    }
-  ]
-}
-```
-
-`count` is the total number of records matching the filters before pagination. `data` contains only the current page.
-
-### PATCH /api/transactions/:id
-
-Partially updates a transaction. Only supplied allow-listed fields are changed; omitted fields remain unchanged.
-
-Example request:
-
-```http
-PATCH /api/transactions/665f00000000000000000002
-Content-Type: application/json
-
-{
-  "amountPaise": 1500,
-  "category": "Groceries"
-}
-```
-
-Example success response (`200 OK`):
-
-```json
-{
-  "success": true,
-  "message": "Transaction updated successfully",
-  "data": {
-    "_id": "665f00000000000000000002",
-    "title": "Groceries",
-    "type": "expense",
-    "amountPaise": 1500,
-    "category": "groceries",
-    "date": "2024-01-15T12:00:00.000Z",
-    "notes": "Weekly groceries",
-    "createdAt": "2024-01-15T12:05:00.000Z",
-    "updatedAt": "2024-01-15T12:10:00.000Z",
-    "__v": 0
-  }
-}
-```
-
-### DELETE /api/transactions/:id
-
-Deletes a transaction by ID.
-
-Example request:
-
-```http
-DELETE /api/transactions/665f00000000000000000002
-```
-
-Example success response (`200 OK`):
-
-```json
-{
-  "success": true,
-  "message": "Transaction deleted successfully"
-}
-```
-
-## Breaking change: PUT replaced by PATCH
-
-The partial-update endpoint changed from:
-
-```text
-PUT /api/transactions/:id
-```
-
-to:
-
-```text
-PATCH /api/transactions/:id
-```
-
-PUT is not retained as an alias. Clients must update their code to use `PATCH` for partial transaction updates.
-
-## Pagination and filtering
-
-`GET /api/transactions` supports these query parameters:
-
-| Parameter | Default | Rules |
-| --- | --- | --- |
-| `page` | `1` | Positive integer. |
-| `limit` | `10` | Positive integer; maximum `100`. |
-| `type` | none | Must be `income` or `expense`. |
-| `category` | none | Trimmed and lowercased before matching stored categories. |
-| `startDate` | none | Valid calendar date or date-time. |
-| `endDate` | none | Valid calendar date or date-time. |
-| `search` | none | Case-insensitive literal-text search. |
-
-### Date behavior
-
-- Impossible calendar dates such as `2026-02-31` are rejected.
-- A date-only `endDate` includes the whole day by using an exclusive boundary at the next day’s midnight.
-- Example: `endDate=2024-01-31` includes transactions before `2024-02-01T00:00:00.000Z`.
-- A full ISO date-time `endDate` is inclusive at that exact timestamp.
-- Identical full ISO start and end timestamps are accepted.
-- A date-only end boundary is exclusive, so a start at or after the next-day boundary is rejected.
-
-### Search behavior
-
-Search applies to `title`, `notes`, and `category`. User input is escaped before it is used in a regular expression, so characters such as `.` and `*` are treated literally rather than as regex operators.
-
-## HTTP error responses
-
-Error responses use this structure:
-
-```json
-{
-  "success": false,
-  "message": "Human-readable error message"
-}
-```
-
-| Status | Meaning | Examples |
-| --- | --- | --- |
-| `400 Bad Request` | Invalid client input or Mongoose validation/casting failure. | Invalid amount, invalid transaction field value, non-object request body, invalid pagination, invalid type filter, invalid date, invalid category. |
-| `404 Not Found` | The transaction ID is malformed or no transaction exists for a valid ID. | `PATCH /api/transactions/not-an-id`, deleting a valid but nonexistent ObjectId. |
-| `500 Internal Server Error` | Unexpected server or database failure. | Database connection failure or another unhandled server-side error. |
-
-Example `400` response:
-
-```json
-{
-  "success": false,
-  "message": "Invalid transaction data"
-}
-```
-
-Example `404` response:
-
-```json
-{
-  "success": false,
-  "message": "Transaction not found"
-}
-```
-
-Example `500` response:
-
-```json
-{
-  "success": false,
-  "message": "Internal server error"
-}
-```
-
-Create/update validation failures return a generic client-facing message rather than raw Mongoose or MongoDB internals. Unexpected errors are logged on the server.
-
-## Manual verification
-
-There is currently no automated test suite in the project. Verify manually with a REST client such as Postman, Insomnia, the VS Code REST Client, or `curl`.
-
-### 1. Start the backend
+Create a production build:
 
 ```bash
-cd server
-npm install
-npm start
+npm run build
 ```
 
-Use `npm run dev` instead if you want Nodemon to restart the server after file changes.
+### Backend
 
-### 2. Create a valid transaction
+Backend APIs have been verified through controller-level and HTTP requests, including CRUD operations, validation, duplicate-budget handling, and error responses.
 
-```bash
-curl -i -X POST http://localhost:5000/api/transactions \
-  -H "Content-Type: application/json" \
-  -d "{\"title\":\"Salary\",\"type\":\"income\",\"amountPaise\":500000,\"category\":\"Salary\",\"date\":\"2024-01-01T00:00:00.000Z\"}"
-```
+You can also test the endpoints using Postman or another REST client.
 
-Expected: `201`, `success: true`, and category stored as `salary`.
+## Current Limitations
 
-Save the returned `_id` for update/delete checks.
+- Authentication and authorization are not implemented.
+- Transactions and budgets are not isolated by individual user accounts.
+- The application currently uses a single configured MongoDB database.
+- The backend does not yet have a dedicated automated test suite.
+- Budget calculations currently use UTC month boundaries.
 
-### 3. Reject invalid amounts
+## Future Improvements
 
-Repeat creation with each amount below and expect `400`:
+Potential improvements include:
 
-```json
-{ "title": "Zero", "type": "income", "amountPaise": 0, "category": "test" }
-```
+- User authentication and account management.
+- User-specific transaction and budget data.
+- Spending insights and financial reports.
+- Budget notifications and alerts.
+- Additional automated backend integration tests.
+- Improved deployment and production configuration.
 
-```json
-{ "title": "Negative", "type": "income", "amountPaise": -100, "category": "test" }
-```
+## Application Screenshots
 
-```json
-{ "title": "Fractional", "type": "income", "amountPaise": 12.5, "category": "test" }
-```
+### Dashboard
+![FinSight Dashboard](docs/screenshots/dashboard.png)
 
-### 4. Verify unexpected fields are ignored
+### Budget Management
+![FinSight Budgets](docs/screenshots/budgets.png)
 
-Add fields such as `_id`, `createdAt`, `updatedAt`, `__v`, `junk`, or `isAdmin` to a valid create request. Expected: `201`, and the returned/stored document does not use the forged managed fields or store arbitrary fields.
+### Transaction Management
+![FinSight Transactions](docs/screenshots/transactions.png)
 
-### 5. Retrieve, paginate, and filter
+## Project Status
 
-```bash
-curl "http://localhost:5000/api/transactions?page=1&limit=2"
-curl "http://localhost:5000/api/transactions?type=expense&category=food"
-curl "http://localhost:5000/api/transactions?startDate=2024-01-01&endDate=2024-01-31"
-curl "http://localhost:5000/api/transactions?search=salary"
-```
+FinSight is being developed incrementally, with transaction management, monthly budget management, and dashboard budget integration implemented.
 
-Expected:
-
-- `200 OK`
-- records sorted by date descending
-- `count` equals total matching records before pagination
-- `page`, `limit`, and `totalPages` are present
-- `data` contains only the requested page
-
-### 6. Partially update with PATCH
-
-Replace the placeholder ID with a real returned `_id`:
-
-```bash
-curl -i -X PATCH http://localhost:5000/api/transactions/<TRANSACTION_ID> \
-  -H "Content-Type: application/json" \
-  -d "{\"amountPaise\":600000}"
-```
-
-Expected: `200`, updated amount, and other fields unchanged.
-
-Also verify that `PUT /api/transactions/<TRANSACTION_ID>` no longer performs an update.
-
-### 7. Test invalid and nonexistent IDs
-
-```bash
-curl -i -X PATCH http://localhost:5000/api/transactions/not-an-id \
-  -H "Content-Type: application/json" \
-  -d "{\"title\":\"Updated\"}"
-```
-
-Expected: `404`.
-
-Use a syntactically valid ObjectId that does not exist and repeat PATCH or DELETE. Expected: `404`.
-
-### 8. Delete a test transaction
-
-```bash
-curl -i -X DELETE http://localhost:5000/api/transactions/<TRANSACTION_ID>
-```
-
-Expected: `200`. Repeating the delete should return `404`.
-
-### 9. Syntax checks
-
-```bash
-node --check server/models/Transaction.js
-node --check server/controllers/transactionController.js
-node --check server/routes/transactionRoutes.js
-node --check server/server.js
-```
-
-## Current limitations
-
-- No authentication or authorization.
-- No user ownership or per-user transaction isolation.
-- No automated test suite.
-- The frontend is still the Vite/React starter screen; it is not yet connected to the transaction API.
-- There is no standalone `GET /api/transactions/:id` endpoint; use the filtered, paginated `GET /api/transactions` endpoint.
+More features and improvements will be added as development progresses.
