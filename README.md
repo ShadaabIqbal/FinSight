@@ -317,6 +317,44 @@ The AI system is instructed to:
 - MongoDB Atlas
 - Google Gemini API
 
+## AI Development Experience – Code0
+
+During the development of FinSight, I used the Code0 VS Code extension to assist with understanding the application structure, reviewing implementation decisions, debugging, and improving code quality.
+
+The following are examples of development activities where Code0 assisted me:
+
+### 1. Backend Code Review and Validation
+- **Task:** Reviewed the Transaction model and CRUD API implementation.
+- **How Code0 helped:** Identified potential issues involving transaction amount validation, missing ownership considerations, input validation, and database indexing.
+- **Independent verification:** Reviewed the suggested changes, checked the Mongoose schema and controller logic, and tested the transaction API operations.
+- **Outcome:** Improved transaction validation and strengthened the backend implementation.
+
+### 2. API Debugging and Testing
+- **Task:** Tested and debugged transaction management APIs.
+- **How Code0 helped:** Assisted in identifying potential issues in API handling and backend implementation.
+- **Independent verification:** Tested creating, retrieving, updating, and deleting transactions and checked the API responses.
+- **Outcome:** Confirmed that the core transaction CRUD operations worked correctly.
+
+### 3. Frontend Integration and Debugging
+- **Task:** Integrated the React frontend with the Express backend.
+- **How Code0 helped:** Assisted in understanding frontend-backend integration issues and identifying implementation problems.
+- **Independent verification:** Ran the application locally, inspected browser and terminal errors, and verified that the frontend could communicate with the backend.
+- **Outcome:** Successfully integrated the frontend with the backend APIs.
+
+### 4. Application Review and Improvement
+- **Task:** Reviewed the application implementation and its major workflows.
+- **How Code0 helped:** Assisted with reviewing code quality, identifying potential improvements, and understanding implementation issues.
+- **Independent verification:** Manually tested the Dashboard, Transactions, Budgets, and AI Assistant workflows.
+- **Outcome:** Improved application reliability and verified the main user-facing features.
+
+### 5. Deployment Verification
+- **Task:** Prepared and verified the application for deployment.
+- **How Code0 helped:** Used development assistance during debugging and preparation of the application.
+- **Independent verification:** Verified the deployed frontend, backend API, database connectivity, and major application workflows.
+- **Outcome:** Successfully deployed the application using Netlify and Render.
+
+**Note:** Code0 was used as a development assistance tool. All suggested changes were reviewed and tested, and I take responsibility for understanding and validating the final implementation.
+
 ### Testing and Development
 
 - Vitest
